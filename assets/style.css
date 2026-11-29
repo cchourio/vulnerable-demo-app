@@ -482,18 +482,90 @@ th {
 .site-footer {
     border-top: 1px solid var(--line);
     background: rgba(255, 252, 248, 0.7);
-    padding: 2rem 1.25rem 2.5rem;
+    margin-top: 3rem;
 }
 
 .footer-inner {
     max-width: var(--max);
     margin: 0 auto;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 1rem;
-    justify-content: space-between;
+    padding: 2.75rem 1.25rem 2rem;
+    display: grid;
+    grid-template-columns: 1.6fr 1fr 1fr;
+    gap: 2rem;
     color: var(--ink-soft);
     font-size: 0.92rem;
+}
+
+.footer-brand { max-width: 34ch; }
+
+.footer-logo {
+    font-family: var(--display);
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    text-decoration: none;
+}
+.footer-logo:hover { color: var(--accent); }
+
+.footer-brand p { margin: 0.6rem 0 0; line-height: 1.55; }
+
+.footer-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 0.6rem;
+    margin-top: 1rem;
+}
+.footer-badges span {
+    font-size: 0.76rem;
+    color: var(--accent-deep);
+    background: var(--accent-soft);
+    padding: 0.25rem 0.6rem;
+    border-radius: 999px;
+}
+
+.footer-col {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+}
+.footer-col h2 {
+    font-family: var(--font);
+    font-size: 0.76rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-weight: 600;
+    color: var(--ink);
+    margin: 0 0 0.3rem;
+}
+.footer-col a,
+.footer-col span { color: var(--ink-soft); text-decoration: none; }
+.footer-col a {
+    width: fit-content;
+    transition: color 0.15s ease;
+}
+.footer-col a:hover { color: var(--accent); }
+
+.footer-bottom {
+    max-width: var(--max);
+    margin: 0 auto;
+    padding: 1.1rem 1.25rem;
+    border-top: 1px solid var(--line);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem;
+    color: var(--ink-soft);
+    font-size: 0.82rem;
+}
+.footer-note { opacity: 0.85; }
+
+@media (max-width: 720px) {
+    .footer-inner { grid-template-columns: 1fr 1fr; }
+    .footer-brand { grid-column: 1 / -1; }
+}
+@media (max-width: 460px) {
+    .footer-inner { grid-template-columns: 1fr; }
 }
 
 .auth-shell {
